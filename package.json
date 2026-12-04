@@ -1,0 +1,14 @@
+{
+  "name": "deadline-todo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "期限つきTodo(Web Push通知つき)",
+  "scripts": {
+    "test": "node --experimental-test-module-mocks --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "web-push": "^4.0.0"
+  }
+}

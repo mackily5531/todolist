@@ -1,0 +1,138 @@
+/*
+VOICE: 落ち着いた道具。急かしすぎず、期限だけははっきり。
+IDEA: キッチンタイマーの付いた付箋。各タスクが自分の残り時間を持つ。
+PICTURE: タスクのリスト自体。残り時間を大きく、経過バーで時間の減りを見せる。
+COLOUR and TYPE: 白地/夜は墨色、主色は藍、期限が近いと朱。Zen Kaku Gothic New。
+LAYOUT: 1カラム。上に追加フォーム、下にリスト。幅は最大760px。
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #12141c);
+  --panel: light-dark(#f3f5fa, #1c1f2b);
+  --line: light-dark(#dde1ea, #2c3042);
+  --ink: light-dark(#161927, #eef0f6);
+  --sub: light-dark(#5b6175, #a3a9bd);
+  --blue: light-dark(#2447d6, #7d97ff);
+  --warn: light-dark(#d97a00, #ffb547);
+  --red: light-dark(#e0361b, #ff6b52);
+  --ok: light-dark(#5b6175, #8a90a5);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  overflow-x: clip;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.band { padding: clamp(20px, 4vw, 40px) max(5vw, 16px); max-width: 800px; margin: 0 auto; }
+.main { padding-top: 0; }
+
+/* ヘッダー */
+.head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { margin: 0; font-size: clamp(32px, 6vw, 44px); line-height: 1.05; font-weight: 900; }
+.note { color: var(--sub); font-size: 14px; margin: 8px 0 0; }
+.small { font-size: 13px; }
+.chip {
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid var(--blue); background: transparent; color: var(--blue); font-weight: 700;
+}
+.chip.granted { border-color: var(--line); color: var(--sub); cursor: default; }
+
+/* 追加フォーム */
+.add {
+  display: grid; gap: 12px; padding: 16px; border-radius: 16px; background: var(--panel);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+.add .grow { grid-column: 1 / -1; }
+.field { display: grid; gap: 4px; font-size: 13px; color: var(--sub); }
+.field input, .field select {
+  min-height: 44px; padding: 8px 12px; font-size: 16px; color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg);
+}
+.quick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.quick button {
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg); font-size: 14px;
+}
+.primary {
+  grid-column: 1 / -1; min-height: 48px; border: 0; border-radius: 12px;
+  background: var(--blue); color: #fff; font-weight: 700; font-size: 17px;
+}
+@media (max-width: 600px) {
+  .add { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* フィルタ */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 24px 0 8px; }
+.tabs { display: flex; gap: 4px; background: var(--panel); padding: 4px; border-radius: 12px; }
+.tabs button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; color: var(--sub); }
+.tabs button.on { background: var(--bg); color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+.count { margin: 0; color: var(--sub); font-size: 14px; }
+
+/* リスト */
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.item {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
+  padding: 14px 14px 0; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.check {
+  width: 28px; height: 28px; margin: 8px; border-radius: 50%;
+  border: 2px solid var(--sub); background: transparent; padding: 0;
+  display: grid; place-items: center;
+}
+.item.done .check { background: var(--blue); border-color: var(--blue); }
+.item.done .check::after { content: ""; width: 10px; height: 6px; border: 2.5px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
+.ttl { font-weight: 700; overflow-wrap: anywhere; }
+.item.done .ttl { text-decoration: line-through; color: var(--sub); }
+.meta { font-size: 13px; color: var(--sub); }
+.left { text-align: right; white-space: nowrap; }
+.left b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.left small { font-size: 13px; color: var(--sub); }
+.acts { grid-column: 2 / -1; display: flex; justify-content: flex-end; gap: 4px; }
+.del {
+  min-height: 40px; padding: 0 10px;
+  border: 0; background: transparent; color: var(--sub); font-size: 13px;
+}
+.track { grid-column: 1 / -1; height: 6px; margin: 10px -14px 0; background: var(--panel); }
+.fill { height: 100%; background: var(--blue); transition: width .9s linear; }
+
+.item.soon { border-color: var(--warn); }
+.item.soon .left b, .item.soon .left small { color: var(--warn); }
+.item.soon .fill { background: var(--warn); }
+.item.over { border-color: var(--red); background: color-mix(in srgb, var(--red) 6%, transparent); }
+.item.over .left b, .item.over .left small { color: var(--red); }
+.item.over .fill { background: var(--red); }
+.item.done { border-color: var(--line); background: transparent; }
+.item.done .left b { color: var(--ok); font-size: 16px; }
+.item.done .fill { background: var(--ok); }
+.empty { text-align: center; color: var(--sub); padding: 32px 0; }
+
+/* 期限アラート(ページ内通知) */
+.alert {
+  position: fixed; inset: 16px 16px auto; max-width: 480px; margin: 0 auto; z-index: 10;
+  display: flex; align-items: center; gap: 12px; padding: 16px;
+  background: var(--red); color: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgb(0 0 0 / .25);
+  animation: pop .3s ease-out;
+}
+.alert p { margin: 0; flex: 1; font-weight: 700; }
+.alert button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #fff; color: #b3240f; font-weight: 700; }
+@keyframes pop { from { transform: translateY(-20px); opacity: 0; } }
+
+/* 削除の取り消し */
+.toast {
+  position: fixed; inset: auto 16px 16px; max-width: 420px; margin: 0 auto; z-index: 9;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 10px 10px 16px; border-radius: 12px; background: var(--ink); color: var(--bg); font-size: 14px;
+}
+.toast button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-weight: 700; text-decoration: underline; }
+[hidden] { display: none !important; }

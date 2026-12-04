@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期限つきTodo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#2447d6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Todo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band head">
+  <div class="head-row">
+    <h1>期限つきTodo</h1>
+    <button id="notifyBtn" class="chip" type="button">通知を許可する</button>
+  </div>
+  <p id="notifyNote" class="note"></p>
+</header>
+
+<main class="band main">
+  <form id="addForm" class="add" autocomplete="off">
+    <label class="field grow">
+      <span>タスク</span>
+      <input id="title" type="text" placeholder="例：請求書を送る" required maxlength="80">
+    </label>
+    <label class="field">
+      <span>制限時間</span>
+      <input id="due" type="datetime-local" required>
+    </label>
+    <label class="field">
+      <span>事前通知</span>
+      <select id="pre">
+        <option value="0">なし</option>
+        <option value="5" selected>5分前</option>
+        <option value="15">15分前</option>
+        <option value="60">1時間前</option>
+      </select>
+    </label>
+    <div class="quick" aria-label="クイック設定">
+      <button type="button" data-min="1">+1分</button>
+      <button type="button" data-min="15">+15分</button>
+      <button type="button" data-min="30">+30分</button>
+      <button type="button" data-min="60">+1時間</button>
+      <button type="button" data-min="eod">今日中</button>
+    </div>
+    <button class="primary" type="submit">追加</button>
+  </form>
+
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button type="button" data-f="open" class="on">未完了</button>
+      <button type="button" data-f="done">完了</button>
+      <button type="button" data-f="all">すべて</button>
+    </div>
+    <p id="count" class="count"></p>
+  </div>
+
+  <ul id="list" class="list"></ul>
+  <p id="empty" class="empty" hidden>タスクはありません。上のフォームから追加してください。</p>
+  <p id="sampleNote" class="note small" hidden>※ 最初に表示されている2件はサンプルです。削除して構いません。</p>
+</main>
+
+<div id="alert" class="alert" role="alert" hidden>
+  <p id="alertText"></p>
+  <button id="alertClose" type="button">OK</button>
+</div>
+<div id="toast" class="toast" hidden>
+  <span id="toastText"></span>
+  <button id="undoBtn" type="button">元に戻す</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
